@@ -1,0 +1,374 @@
+body {
+    font-family: var(--vscode-font-family);
+    padding: 0;
+    margin: 0;
+    color: var(--vscode-editor-foreground);
+    background-color: var(--vscode-editor-background);
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--vscode-panel-border);
+    background-color: var(--vscode-editor-background);
+}
+
+.tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    opacity: 0.7;
+}
+
+.tab:hover {
+    opacity: 1;
+    background-color: var(--vscode-list-hoverBackground);
+}
+
+.tab.active {
+    border-bottom: 2px solid var(--vscode-progressBar-background);
+    opacity: 1;
+    font-weight: bold;
+}
+
+.content {
+    display: none;
+    padding: 20px;
+    height: calc(100vh - 50px);
+    overflow-y: auto;
+}
+
+.content.active {
+    display: block;
+}
+
+/* News List */
+.news-item {
+    padding: 10px;
+    border-bottom: 1px solid var(--vscode-keybindingTable-rowsUserBackground);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.news-item:hover {
+    background-color: var(--vscode-list-hoverBackground);
+}
+
+.news-item.read {
+    opacity: 0.6;
+}
+
+.news-item.unread {
+    opacity: 1;
+}
+
+.news-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.favorite-star {
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--vscode-descriptionForeground);
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.favorite-star:hover {
+    transform: scale(1.2);
+    color: var(--vscode-textLink-foreground);
+}
+
+.favorite-star.active {
+    color: #ffc107;
+}
+
+.news-title {
+    font-size: 1.1em;
+    font-weight: 500;
+    flex: 1;
+}
+
+.news-meta {
+    font-size: 0.85em;
+    opacity: 0.7;
+    margin-bottom: 5px;
+}
+
+.news-summary {
+    font-size: 0.9em;
+    opacity: 0.8;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.news-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.news-actions button {
+    padding: 4px 10px;
+    font-size: 0.85em;
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+}
+
+.news-actions button:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.read-full-btn {
+    font-weight: 500;
+}
+
+/* RSS Input */
+.rss-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#add-feed-container {
+    display: none;
+    /* Ensure hidden by default */
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    background: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    border: 1px solid var(--vscode-input-border);
+    padding: 6px;
+}
+
+button {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--vscode-button-hoverBackground);
+}
+
+.rss-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-chip {
+    display: flex;
+    align-items: center;
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    padding: 4px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.9em;
+    user-select: none;
+    border: 1px solid transparent;
+}
+
+.filter-chip:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.filter-chip.active {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border-color: var(--vscode-focusBorder);
+}
+
+.filter-chip.add-feed-chip {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border: 1px dashed var(--vscode-button-foreground);
+    opacity: 0.8;
+}
+
+.filter-chip.add-feed-chip:hover {
+    opacity: 1;
+    background: var(--vscode-button-hoverBackground);
+}
+
+.filter-chip span:first-child {
+    margin-right: 6px;
+}
+
+.source-tag {
+    font-weight: bold;
+    color: var(--vscode-textLink-foreground);
+}
+
+.close-btn {
+    opacity: 0.6;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+.close-btn:hover {
+    opacity: 1;
+    color: var(--vscode-errorForeground);
+}
+
+/* TV Container */
+.tv-container {
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+    /* 16:9 Aspect Ratio */
+    position: relative;
+    background: #000;
+}
+
+#video-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+.tv-controls {
+    padding: 10px;
+    text-align: center;
+}
+
+#open-tv-btn {
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+}
+
+#open-tv-btn:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.news-domain {
+    font-size: 0.8em;
+    opacity: 0.7;
+    margin-left: 8px;
+    font-weight: normal;
+}
+
+/* Games */
+.game-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.game-btn {
+    padding: 10px 20px;
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.game-btn:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.game-btn.active {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+.game-container {
+    display: none;
+}
+
+.game-container.active {
+    display: block;
+}
+
+/* Video Caption/Subtitle Customization */
+#video-player::cue {
+    font-size: 0.6em;
+    /* Adjust size (0.5em = small, 1em = default, 1.5em = large) */
+    color: white;
+    background-color: rgba(0, 0, 0, 0.85);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 1);
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 2px 6px;
+    white-space: pre-line;
+    /* Preserve line breaks */
+}
+
+/* Make captions appear in a single stable location */
+#video-player {
+    box-shadow: inset 2px 2px #fff, inset -2px -2px #7b7b7b;
+    color: black;
+    /* Default number color */
+}
+
+.mine-cell:active {
+    border: 1px solid #7b7b7b;
+    /* Reset border */
+}
+
+.mine-cell.revealed {
+    background: #c0c0c0;
+    border: 1px solid #7b7b7b;
+    box-shadow: none;
+}
+
+.mine-cell.mine {
+    background: #ff0000;
+}
+
+.mine-cell.flagged {
+    color: #ff0000;
+}
+
+/* Number colors */
+.mine-cell[data-num="1"] {
+    color: #0000ff;
+}
+
+.mine-cell[data-num="2"] {
+    color: #008000;
+}
+
+.mine-cell[data-num="3"] {
+    color: #ff0000;
+}
+
+.mine-cell[data-num="4"] {
+    color: #000080;
+}
+
+.mine-cell[data-num="5"] {
+    color: #800000;
+}
+
+.mine-cell[data-num="6"] {
+    color: #008080;
+}
+
+.mine-cell[data-num="7"] {
+    color: #000000;
+}
+
+.mine-cell[data-num="8"] {
+    color: #808080;
+}
